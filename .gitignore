@@ -8,3 +8,7 @@ wheels/
 
 # Virtual environments
 .venv
+
+# Generated model artifacts (regenerate with export_model.py)
+*.onnx
+*.onnx.data

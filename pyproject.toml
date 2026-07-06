@@ -4,4 +4,8 @@ version = "0.1.0"
 description = "Add your description here"
 readme = "README.md"
 requires-python = ">=3.12"
-dependencies = []
+dependencies = [
+    "netron>=9.1.2",
+    "onnx>=1.22.0",
+    "onnxscript>=0.7.0",
+]
