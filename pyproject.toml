@@ -7,5 +7,6 @@ requires-python = ">=3.12"
 dependencies = [
     "netron>=9.1.2",
     "onnx>=1.22.0",
+    "onnxruntime-migraphx==1.25.0",
     "onnxscript>=0.7.0",
 ]
