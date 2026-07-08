@@ -23,8 +23,10 @@ sess = ort.InferenceSession(
         "CPUExecutionProvider",
     ],
 )
-print("實際生效 EP:", sess.get_providers())
-print(f"精度: {'FP16' if args.fp16 else 'FP32'} | device_id={args.device} | batch={args.batch}")
+print("active EP:", sess.get_providers())
+print(
+    f"Accuracy: {'FP16' if args.fp16 else 'FP32'} | device_id={args.device} | batch={args.batch}"
+)
 
 name = sess.get_inputs()[0].name
 x = np.random.rand(args.batch, 3, 224, 224).astype(np.float32)
@@ -37,9 +39,9 @@ for i in range(args.runs):
     times.append(dt)
     print(f"run {i}: {dt:.3f} ms")
 
-# 跳過第 0 次(編譯/暖機)後取平均
+# skip 0 time, then calculate average
 steady = times[1:]
 avg = sum(steady) / len(steady)
 throughput = args.batch * 1000 / avg  # images/sec
-print(f"穩定平均 (跳過 run 0, {len(steady)} runs): {avg:.3f} ms")
-print(f"吞吐量: {throughput:.1f} images/sec")
+print(f"Average (skip run 0, {len(steady)} runs): {avg:.3f} ms")
+print(f"throughput: {throughput:.1f} images/sec")
